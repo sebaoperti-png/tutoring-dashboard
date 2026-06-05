@@ -7,318 +7,100 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <style>
   *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-
   :root {
-    --bg: #f5f5f7;
-    --card: #ffffff;
-    --header: #1d1d1f;
-    --accent: #0071e3;
-    --green: #28cd41;
-    --red: #ff3b30;
-    --orange: #ff9f0a;
-    --text: #1d1d1f;
-    --muted: #86868b;
-    --border: #e8e8ed;
-    --radius: 14px;
-    --shadow: 0 2px 12px rgba(0,0,0,0.06), 0 1px 3px rgba(0,0,0,0.04);
+    --bg: #f5f5f7; --card: #fff; --header: #1d1d1f; --accent: #0071e3;
+    --green: #28cd41; --red: #ff3b30; --orange: #ff9f0a;
+    --text: #1d1d1f; --muted: #86868b; --border: #e8e8ed;
+    --radius: 14px; --shadow: 0 2px 12px rgba(0,0,0,.06), 0 1px 3px rgba(0,0,0,.04);
   }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
 
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    min-height: 100vh;
-  }
-
-  /* ─── Header ──────────────────────────────── */
-  .header {
-    background: var(--header);
-    color: white;
-    padding: 11px 20px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    position: sticky;
-    top: 0;
-    z-index: 50;
-  }
-  .header-left h1 { font-size: 16px; font-weight: 600; letter-spacing: -0.3px; }
+  /* Header */
+  .header { background: var(--header); color: white; padding: 11px 20px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 50; }
+  .header-left h1 { font-size: 16px; font-weight: 600; }
   .header-left p  { font-size: 11px; color: #888; margin-top: 1px; }
-  .btn-add {
-    background: var(--accent);
-    color: white;
-    border: none;
-    padding: 7px 14px;
-    border-radius: 7px;
-    font-size: 13px;
-    font-weight: 500;
-    cursor: pointer;
-    transition: opacity .15s;
-  }
+  .btn-add { background: var(--accent); color: white; border: none; padding: 7px 14px; border-radius: 7px; font-size: 13px; font-weight: 500; cursor: pointer; transition: opacity .15s; }
   .btn-add:hover { opacity: .88; }
 
-  /* ─── Stats ───────────────────────────────── */
-  .stats {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 10px;
-    padding: 14px 20px 0;
-  }
-  .stat {
-    background: var(--card);
-    border-radius: var(--radius);
-    padding: 12px 14px;
-    box-shadow: var(--shadow);
-  }
+  /* Stats */
+  .stats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; padding: 14px 20px 0; }
+  .stat { background: var(--card); border-radius: var(--radius); padding: 12px 14px; box-shadow: var(--shadow); }
   .stat-label { font-size: 10px; font-weight: 500; color: var(--muted); text-transform: uppercase; letter-spacing: .6px; margin-bottom: 6px; }
   .stat-value { font-size: 20px; font-weight: 700; letter-spacing: -.5px; }
-  .stat-value.green  { color: var(--green); }
-  .stat-value.red    { color: var(--red); }
-  .stat-value.blue   { color: var(--accent); }
-  .stat-value.neutral{ color: var(--text); }
+  .stat-value.green { color: var(--green); } .stat-value.red { color: var(--red); } .stat-value.blue { color: var(--accent); }
 
-  /* ─── Grid ────────────────────────────────── */
-  .grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-    padding: 12px 20px 20px;
-  }
-  .card {
-    background: var(--card);
-    border-radius: var(--radius);
-    padding: 14px 16px;
-    box-shadow: var(--shadow);
-  }
-  .card-title {
-    font-size: 13px;
-    font-weight: 600;
-    margin-bottom: 12px;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-  }
+  /* Grid */
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 12px 20px 20px; }
+  .card { background: var(--card); border-radius: var(--radius); padding: 14px 16px; box-shadow: var(--shadow); }
+  .card-title { font-size: 13px; font-weight: 600; margin-bottom: 12px; display: flex; align-items: center; gap: 6px; }
   .full { grid-column: 1 / -1; }
 
-  /* ─── Table ───────────────────────────────── */
+  /* Table */
   table { width: 100%; border-collapse: collapse; }
-  th {
-    font-size: 10px;
-    font-weight: 600;
-    color: var(--muted);
-    text-align: left;
-    padding: 0 6px 7px 0;
-    border-bottom: 1px solid var(--border);
-    text-transform: uppercase;
-    letter-spacing: .5px;
-  }
-  td {
-    font-size: 12.5px;
-    padding: 7px 6px 7px 0;
-    border-bottom: 1px solid #f5f5f7;
-    vertical-align: middle;
-  }
+  th { font-size: 10px; font-weight: 600; color: var(--muted); text-align: left; padding: 0 6px 7px 0; border-bottom: 1px solid var(--border); text-transform: uppercase; letter-spacing: .5px; }
+  td { font-size: 12.5px; padding: 7px 6px 7px 0; border-bottom: 1px solid #f5f5f7; vertical-align: middle; }
   tr:last-child td { border-bottom: none; }
   tr:hover td { background: #fafafa; }
 
-  /* ─── Badge ───────────────────────────────── */
-  .badge {
-    display: inline-block;
-    padding: 3px 9px;
-    border-radius: 6px;
-    font-size: 11.5px;
-    font-weight: 600;
-    white-space: nowrap;
-  }
-  .badge-paid    { background: #e8f9ed; color: #1a9c34; }
-  .badge-unpaid  { background: #fff0ef; color: #d93025; }
-  .badge-type    { background: #f0f4ff; color: #3366cc; }
+  /* Badges */
+  .badge { display: inline-block; padding: 3px 9px; border-radius: 6px; font-size: 11.5px; font-weight: 600; white-space: nowrap; }
+  .badge-paid   { background: #e8f9ed; color: #1a9c34; }
+  .badge-unpaid { background: #fff0ef; color: #d93025; }
 
-  /* ─── Btn pay ─────────────────────────────── */
-  .btn-pay {
-    background: #e8f9ed;
-    color: #1a9c34;
-    border: none;
-    padding: 4px 11px;
-    border-radius: 6px;
-    font-size: 12px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all .15s;
-    white-space: nowrap;
-  }
-  .btn-pay:hover { background: var(--green); color: white; }
-
-  .btn-del {
-    background: none;
-    color: var(--muted);
-    border: none;
-    padding: 4px 8px;
-    border-radius: 6px;
-    font-size: 13px;
-    cursor: pointer;
-    transition: all .15s;
-  }
-  .btn-del:hover { background: #fff0ef; color: var(--red); }
-
-  .btn-edit {
-    background: none;
-    color: var(--muted);
-    border: none;
-    padding: 4px 8px;
-    border-radius: 6px;
-    font-size: 13px;
-    cursor: pointer;
-    transition: all .15s;
-  }
+  /* Buttons */
+  .btn-pay  { background: #e8f9ed; color: #1a9c34; border: none; padding: 4px 11px; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer; transition: all .15s; white-space: nowrap; }
+  .btn-pay:hover  { background: var(--green); color: white; }
+  .btn-edit { background: none; color: var(--muted); border: none; padding: 4px 8px; border-radius: 6px; font-size: 13px; cursor: pointer; transition: all .15s; }
   .btn-edit:hover { background: #f0f4ff; color: var(--accent); }
+  .btn-del  { background: none; color: var(--muted); border: none; padding: 4px 8px; border-radius: 6px; font-size: 13px; cursor: pointer; transition: all .15s; }
+  .btn-del:hover  { background: #fff0ef; color: var(--red); }
 
-  /* ─── Progress bar ────────────────────────── */
+  /* Progress */
   .prog-wrap { background: #ebebed; border-radius: 4px; height: 7px; overflow: hidden; margin: 6px 0; }
   .prog-fill  { height: 100%; border-radius: 4px; transition: width .4s cubic-bezier(.4,0,.2,1); }
 
-  /* ─── Goal card ───────────────────────────── */
-  .goal-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    margin-bottom: 8px;
-  }
+  /* Goal */
+  .goal-row { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 8px; }
   .goal-amount-big { font-size: 22px; font-weight: 700; letter-spacing: -.5px; }
   .goal-small { font-size: 11px; color: var(--muted); margin-bottom: 2px; }
 
-  /* ─── Client rows ─────────────────────────── */
+  /* Clients */
   .client-row { margin-bottom: 10px; }
-  .client-meta {
-    display: flex;
-    justify-content: space-between;
-    font-size: 12px;
-    margin-bottom: 4px;
-  }
+  .client-meta { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 4px; }
   .client-name { font-weight: 600; }
   .client-stats { color: var(--muted); }
 
-  /* ─── Filters ─────────────────────────────── */
+  /* Filters */
   .filters { display: flex; gap: 8px; align-items: center; }
-  select.filter {
-    padding: 6px 10px;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    font-size: 13px;
-    color: var(--text);
-    background: white;
-    outline: none;
-    cursor: pointer;
-  }
+  select.filter { padding: 6px 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 13px; color: var(--text); background: white; outline: none; cursor: pointer; }
   select.filter:focus { border-color: var(--accent); }
 
-  /* ─── Empty state ─────────────────────────── */
   .empty { color: var(--muted); font-size: 13px; padding: 12px 0; }
+  .month-badge { font-size: 12px; font-weight: 600; color: var(--accent); background: #f0f4ff; padding: 2px 8px; border-radius: 5px; }
 
-  /* ─── Modal ───────────────────────────────── */
-  .overlay {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: rgba(0,0,0,.45);
-    z-index: 200;
-    align-items: center;
-    justify-content: center;
-    backdrop-filter: blur(3px);
-  }
+  /* Modal */
+  .overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.45); z-index: 200; align-items: center; justify-content: center; backdrop-filter: blur(3px); }
   .overlay.open { display: flex; }
-  .modal {
-    background: white;
-    border-radius: 20px;
-    padding: 32px;
-    width: 500px;
-    max-width: 95vw;
-    box-shadow: 0 24px 80px rgba(0,0,0,.2);
-    animation: pop .2s cubic-bezier(.34,1.56,.64,1);
-  }
+  .modal { background: white; border-radius: 20px; padding: 32px; width: 500px; max-width: 95vw; box-shadow: 0 24px 80px rgba(0,0,0,.2); animation: pop .2s cubic-bezier(.34,1.56,.64,1); }
   @keyframes pop { from { transform: scale(.93); opacity: 0; } to { transform: scale(1); opacity: 1; } }
   .modal h2 { font-size: 20px; font-weight: 700; margin-bottom: 24px; }
-
   .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
   .form-group { margin-bottom: 14px; }
   .form-group label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .5px; margin-bottom: 6px; }
-  .form-group input, .form-group select {
-    width: 100%;
-    padding: 10px 12px;
-    border: 1.5px solid var(--border);
-    border-radius: 9px;
-    font-size: 14px;
-    color: var(--text);
-    outline: none;
-    transition: border-color .15s;
-    background: white;
-  }
+  .form-group input, .form-group select { width: 100%; padding: 10px 12px; border: 1.5px solid var(--border); border-radius: 9px; font-size: 14px; color: var(--text); outline: none; transition: border-color .15s; background: white; }
   .form-group input:focus, .form-group select:focus { border-color: var(--accent); }
-
-  .calc-box {
-    background: #f5f5f7;
-    border-radius: 10px;
-    padding: 12px 16px;
-    font-size: 14px;
-    margin-bottom: 16px;
-    color: var(--text);
-  }
+  .calc-box { background: #f5f5f7; border-radius: 10px; padding: 12px 16px; font-size: 14px; margin-bottom: 16px; }
   .calc-box strong { color: var(--accent); font-size: 16px; }
-
   .modal-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 4px; }
-  .btn-cancel {
-    background: #f0f0f5;
-    color: var(--text);
-    border: none;
-    padding: 10px 20px;
-    border-radius: 9px;
-    font-size: 14px;
-    font-weight: 500;
-    cursor: pointer;
-  }
+  .btn-cancel { background: #f0f0f5; color: var(--text); border: none; padding: 10px 20px; border-radius: 9px; font-size: 14px; font-weight: 500; cursor: pointer; }
   .btn-cancel:hover { background: #e5e5ea; }
-  .btn-save {
-    background: var(--accent);
-    color: white;
-    border: none;
-    padding: 10px 22px;
-    border-radius: 9px;
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: opacity .15s;
-  }
+  .btn-save { background: var(--accent); color: white; border: none; padding: 10px 22px; border-radius: 9px; font-size: 14px; font-weight: 600; cursor: pointer; transition: opacity .15s; }
   .btn-save:hover { opacity: .88; }
 
-  /* ─── Toast ───────────────────────────────── */
-  .toast {
-    position: fixed;
-    bottom: 28px;
-    right: 28px;
-    background: #1d1d1f;
-    color: white;
-    padding: 12px 20px;
-    border-radius: 10px;
-    font-size: 14px;
-    font-weight: 500;
-    z-index: 999;
-    display: none;
-    box-shadow: 0 8px 32px rgba(0,0,0,.2);
-    animation: slideUp .2s ease;
-  }
+  /* Toast */
+  .toast { position: fixed; bottom: 28px; right: 28px; background: #1d1d1f; color: white; padding: 12px 20px; border-radius: 10px; font-size: 14px; font-weight: 500; z-index: 999; display: none; box-shadow: 0 8px 32px rgba(0,0,0,.2); animation: slideUp .2s ease; }
   @keyframes slideUp { from { transform: translateY(10px); opacity: 0; } }
 
-  /* ─── Monthly table ───────────────────────── */
-  .month-badge {
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--accent);
-    background: #f0f4ff;
-    padding: 2px 8px;
-    border-radius: 5px;
-  }
-
-  /* ─── Responsive tweak ────────────────────── */
   @media (max-width: 900px) {
     .stats { grid-template-columns: repeat(3, 1fr); }
     .grid  { grid-template-columns: 1fr; }
@@ -328,111 +110,60 @@
 </head>
 <body>
 
-<!-- HEADER -->
 <div class="header">
   <div class="header-left">
     <h1>📚 Tutoring Dashboard</h1>
-    <p id="subtitle">sebaoperti@gmail.com</p>
+    <p>sebaoperti@gmail.com</p>
   </div>
   <button class="btn-add" onclick="openModal()">+ Aggiungi Sessione</button>
 </div>
 
-<!-- STATS -->
 <div class="stats">
-  <div class="stat">
-    <div class="stat-label">Revenue Totale</div>
-    <div class="stat-value neutral" id="s-total">—</div>
-  </div>
-  <div class="stat">
-    <div class="stat-label">Incassato</div>
-    <div class="stat-value green" id="s-payed">—</div>
-  </div>
-  <div class="stat">
-    <div class="stat-label">Da Incassare</div>
-    <div class="stat-value red" id="s-unpaid">—</div>
-  </div>
-  <div class="stat">
-    <div class="stat-label">Ore Totali</div>
-    <div class="stat-value blue" id="s-hours">—</div>
-  </div>
-  <div class="stat">
-    <div class="stat-label">Sessioni</div>
-    <div class="stat-value neutral" id="s-count">—</div>
-  </div>
+  <div class="stat"><div class="stat-label">Revenue Totale</div><div class="stat-value" id="s-total">—</div></div>
+  <div class="stat"><div class="stat-label">Incassato</div><div class="stat-value green" id="s-payed">—</div></div>
+  <div class="stat"><div class="stat-label">Da Incassare</div><div class="stat-value red" id="s-unpaid">—</div></div>
+  <div class="stat"><div class="stat-label">Ore Totali</div><div class="stat-value blue" id="s-hours">—</div></div>
+  <div class="stat"><div class="stat-label">Sessioni</div><div class="stat-value" id="s-count">—</div></div>
 </div>
 
-<!-- GRID -->
 <div class="grid">
 
-  <!-- Unpaid -->
   <div class="card">
     <div class="card-title">⚠️ Da Incassare</div>
-    <table>
-      <thead>
-        <tr>
-          <th>Data</th><th>Cliente</th><th>Min</th><th>Totale</th><th></th>
-        </tr>
-      </thead>
-      <tbody id="unpaid-body"></tbody>
-    </table>
+    <table><thead><tr><th>Data</th><th>Cliente</th><th>Min</th><th>Totale</th><th></th></tr></thead>
+    <tbody id="unpaid-body"></tbody></table>
   </div>
 
-  <!-- Goal + Clients -->
   <div class="card">
     <div class="card-title">🎯 Obiettivo Mensile</div>
     <div class="goal-row">
-      <div>
-        <div class="goal-small" id="goal-month-label">Giugno 2026</div>
-        <div class="goal-amount-big" id="goal-current">€0</div>
-      </div>
-      <div style="text-align:right">
-        <div class="goal-small">Obiettivo</div>
-        <div style="font-size:20px;font-weight:600;color:var(--muted)" id="goal-target">€500</div>
-      </div>
+      <div><div class="goal-small" id="goal-month-label"></div><div class="goal-amount-big" id="goal-current">€0</div></div>
+      <div style="text-align:right"><div class="goal-small">Obiettivo</div><div style="font-size:20px;font-weight:600;color:var(--muted)" id="goal-target">€500</div></div>
     </div>
-    <div class="prog-wrap">
-      <div class="prog-fill" id="goal-bar" style="width:0%;background:var(--accent)"></div>
-    </div>
+    <div class="prog-wrap"><div class="prog-fill" id="goal-bar" style="width:0%;background:var(--accent)"></div></div>
     <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:4px;margin-bottom:14px">
-      <span id="goal-pct">0%</span>
-      <span id="goal-rem">—</span>
+      <span id="goal-pct">0%</span><span id="goal-rem">—</span>
     </div>
-
     <div class="card-title" style="margin-bottom:10px">👥 Clienti</div>
     <div id="clients-list"></div>
   </div>
 
-  <!-- Charts row -->
   <div class="card full" style="display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start">
-    <div>
-      <div class="card-title">📈 Revenue Mensile</div>
-      <canvas id="chart-monthly" height="140"></canvas>
-    </div>
-    <div>
-      <div class="card-title">🍩 Distribuzione Clienti</div>
-      <canvas id="chart-clients" height="140"></canvas>
-    </div>
+    <div><div class="card-title">📈 Revenue Mensile</div><canvas id="chart-monthly" height="140"></canvas></div>
+    <div><div class="card-title">🍩 Distribuzione Clienti</div><canvas id="chart-clients" height="140"></canvas></div>
   </div>
 
-  <!-- Monthly summary -->
   <div class="card">
     <div class="card-title">📅 Riepilogo Mensile</div>
-    <table>
-      <thead>
-        <tr><th>Mese</th><th>Sessioni</th><th>Ore</th><th>Revenue</th><th>Incassato</th></tr>
-      </thead>
-      <tbody id="monthly-body"></tbody>
-    </table>
+    <table><thead><tr><th>Mese</th><th>Sessioni</th><th>Ore</th><th>Revenue</th><th>Incassato</th></tr></thead>
+    <tbody id="monthly-body"></tbody></table>
   </div>
 
-  <!-- All sessions -->
   <div class="card">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
       <div class="card-title" style="margin-bottom:0">📋 Sessioni</div>
       <div class="filters">
-        <select class="filter" id="f-client" onchange="render()">
-          <option value="">Tutti</option>
-        </select>
+        <select class="filter" id="f-client" onchange="render()"><option value="">Tutti</option></select>
         <select class="filter" id="f-status" onchange="render()">
           <option value="">Tutti gli stati</option>
           <option value="payed">Pagato</option>
@@ -440,66 +171,29 @@
         </select>
       </div>
     </div>
-    <table>
-      <thead>
-        <tr>
-          <th>Data</th><th>Cliente</th><th>Min</th><th>€/h</th><th>Tot</th><th>Stato</th><th></th>
-        </tr>
-      </thead>
-      <tbody id="sessions-body"></tbody>
-    </table>
+    <table><thead><tr><th>Data</th><th>Cliente</th><th>Min</th><th>€/h</th><th>Tot</th><th>Stato</th><th></th></tr></thead>
+    <tbody id="sessions-body"></tbody></table>
   </div>
 
 </div>
 
-<!-- MODAL -->
+<!-- Modal -->
 <div class="overlay" id="overlay" onclick="handleOverlayClick(event)">
   <div class="modal">
     <h2 id="modal-title">Nuova Sessione</h2>
     <div class="form-row">
-      <div class="form-group">
-        <label>Data</label>
-        <input type="date" id="m-date">
-      </div>
-      <div class="form-group">
-        <label>Tipo</label>
-        <select id="m-type">
-          <option value="Tutoring">Tutoring</option>
-          <option value="Notes">Notes</option>
-          <option value="Altro">Altro</option>
-        </select>
-      </div>
+      <div class="form-group"><label>Data</label><input type="date" id="m-date"></div>
+      <div class="form-group"><label>Tipo</label><select id="m-type"><option value="Tutoring">Tutoring</option><option value="Notes">Notes</option><option value="Altro">Altro</option></select></div>
     </div>
-    <div class="form-group">
-      <label>Cliente</label>
-      <input type="text" id="m-client" list="dl-clients" placeholder="Nome cliente" autocomplete="off">
-      <datalist id="dl-clients"></datalist>
-    </div>
+    <div class="form-group"><label>Cliente</label><input type="text" id="m-client" list="dl-clients" placeholder="Nome cliente" autocomplete="off"><datalist id="dl-clients"></datalist></div>
     <div class="form-row">
-      <div class="form-group">
-        <label>Minuti</label>
-        <input type="number" id="m-minutes" placeholder="es. 60" min="0" oninput="updateCalc()">
-      </div>
-      <div class="form-group">
-        <label>€ / ora</label>
-        <input type="number" id="m-rate" placeholder="20" min="0" step="0.5" oninput="updateCalc()">
-      </div>
+      <div class="form-group"><label>Minuti</label><input type="number" id="m-minutes" placeholder="es. 60" min="0" oninput="updateCalc()"></div>
+      <div class="form-group"><label>€ / ora</label><input type="number" id="m-rate" placeholder="20" min="0" step="0.5" oninput="updateCalc()"></div>
     </div>
-    <div class="calc-box" id="calc-box">
-      💶 Totale: <strong id="calc-total">€0,00</strong> &nbsp;&middot;&nbsp; ⏱ Ore: <strong id="calc-hours">0,0h</strong>
-    </div>
+    <div class="calc-box">💶 Totale: <strong id="calc-total">€0,00</strong> &nbsp;·&nbsp; ⏱ Ore: <strong id="calc-hours">0,0h</strong></div>
     <div class="form-row">
-      <div class="form-group">
-        <label>Stato pagamento</label>
-        <select id="m-status">
-          <option value="not payed">Non pagato</option>
-          <option value="payed">Pagato</option>
-        </select>
-      </div>
-      <div class="form-group">
-        <label>Note (opzionale)</label>
-        <input type="text" id="m-notes" placeholder="">
-      </div>
+      <div class="form-group"><label>Stato</label><select id="m-status"><option value="not payed">Non pagato</option><option value="payed">Pagato</option></select></div>
+      <div class="form-group"><label>Note (opzionale)</label><input type="text" id="m-notes" placeholder=""></div>
     </div>
     <div class="modal-actions">
       <button class="btn-cancel" onclick="closeModal()">Annulla</button>
@@ -508,13 +202,16 @@
   </div>
 </div>
 
-<!-- TOAST -->
 <div class="toast" id="toast"></div>
 
 <script>
-// ─── Data ─────────────────────────────────────────────────────────────────────
-// Pre-loaded from Google Sheets (DATA sheet) — aggiungendo sessioni si aggiornano subito
-let sessions = [
+// ─── Costanti ─────────────────────────────────────────────────────────────────
+const STORAGE_KEY    = 'tutoring_sessions_v2';
+const STORAGE_ID_KEY = 'tutoring_nextId_v2';
+const GOAL           = 500;
+const COLORS         = ['#0071e3','#28cd41','#ff9f0a','#af52de','#ff3b30','#5ac8fa'];
+
+const INITIAL_SESSIONS = [
   { id:1,  date:'2026-05-07', minutes:180, type:'Tutoring', client:'Aashta', rate:25,  total:75,   status:'payed',     notes:'' },
   { id:2,  date:'2026-05-21', minutes:150, type:'Tutoring', client:'Aashta', rate:15,  total:37.5, status:'payed',     notes:'' },
   { id:3,  date:'2026-05-23', minutes:180, type:'Tutoring', client:'Aashta', rate:15,  total:45,   status:'payed',     notes:'' },
@@ -525,385 +222,247 @@ let sessions = [
   { id:8,  date:'2026-06-05', minutes:90,  type:'Tutoring', client:'Vanu',   rate:20,  total:30,   status:'payed',     notes:'' },
 ];
 
-const GOAL   = 500;
-let nextId   = sessions.length + 1;
-let editingId = null; // null = nuova sessione, number = modifica
+// ─── localStorage ─────────────────────────────────────────────────────────────
+function saveSessions() {
+  try {
+    localStorage.setItem(STORAGE_KEY,    JSON.stringify(sessions));
+    localStorage.setItem(STORAGE_ID_KEY, String(nextId));
+  } catch(e) {}
+}
 
-const COLORS  = ['#0071e3','#28cd41','#ff9f0a','#af52de','#ff3b30','#5ac8fa'];
+function loadSessions() {
+  try {
+    const stored = localStorage.getItem(STORAGE_KEY);
+    if (stored) {
+      sessions = JSON.parse(stored);
+      nextId   = parseInt(localStorage.getItem(STORAGE_ID_KEY) || sessions.length + 1);
+      return;
+    }
+  } catch(e) {}
+  // Prima apertura: carica dati iniziali
+  sessions = JSON.parse(JSON.stringify(INITIAL_SESSIONS));
+  nextId   = sessions.length + 1;
+  saveSessions();
+}
+
+// ─── State ────────────────────────────────────────────────────────────────────
+let sessions  = [];
+let nextId    = 1;
+let editingId = null;
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 const fmt  = n => '€' + n.toFixed(2).replace('.', ',');
 const fmtH = n => n.toFixed(1).replace('.', ',') + 'h';
-
-function fmtDate(dateStr) {
-  const [y, m, d] = dateStr.split('-');
-  return `${d}/${m}/${y}`;
-}
-
+function fmtDate(d) { const [y,m,dd]=d.split('-'); return `${dd}/${m}/${y}`; }
 function monthLabel(ym) {
-  const months = ['','Gennaio','Febbraio','Marzo','Aprile','Maggio','Giugno',
-                  'Luglio','Agosto','Settembre','Ottobre','Novembre','Dicembre'];
-  const [y, m] = ym.split('-');
-  return `${months[+m]} ${y}`;
+  const M=['','Gennaio','Febbraio','Marzo','Aprile','Maggio','Giugno','Luglio','Agosto','Settembre','Ottobre','Novembre','Dicembre'];
+  const [y,m]=ym.split('-'); return `${M[+m]} ${y}`;
 }
-
-function currentYM() {
-  const now = new Date();
-  return `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}`;
-}
+function currentYM() { const n=new Date(); return `${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,'0')}`; }
 
 // ─── Stats ────────────────────────────────────────────────────────────────────
 function computeStats() {
   const ym = currentYM();
   let total=0, payed=0, unpaid=0, hours=0, monthRev=0;
-
   sessions.forEach(s => {
-    total  += s.total;
-    hours  += s.minutes / 60;
-    if (s.status === 'payed') payed += s.total; else unpaid += s.total;
-    if (s.date.startsWith(ym)) monthRev += s.total;
+    total += s.total; hours += s.minutes/60;
+    if (s.status==='payed') payed+=s.total; else unpaid+=s.total;
+    if (s.date.startsWith(ym)) monthRev+=s.total;
   });
-
-  // per client
-  const clients = {};
+  const clients={}, months={};
   sessions.forEach(s => {
-    if (!clients[s.client]) clients[s.client] = {revenue:0, hours:0};
-    clients[s.client].revenue += s.total;
-    clients[s.client].hours   += s.minutes/60;
+    if (!clients[s.client]) clients[s.client]={revenue:0,hours:0};
+    clients[s.client].revenue+=s.total; clients[s.client].hours+=s.minutes/60;
+    const mo=s.date.slice(0,7);
+    if (!months[mo]) months[mo]={count:0,hours:0,revenue:0,payed:0};
+    months[mo].count++; months[mo].hours+=s.minutes/60; months[mo].revenue+=s.total;
+    if (s.status==='payed') months[mo].payed+=s.total;
   });
-
-  // per month
-  const months = {};
-  sessions.forEach(s => {
-    const mo = s.date.slice(0,7);
-    if (!months[mo]) months[mo] = {count:0, hours:0, revenue:0, payed:0};
-    months[mo].count++;
-    months[mo].hours   += s.minutes/60;
-    months[mo].revenue += s.total;
-    if (s.status === 'payed') months[mo].payed += s.total;
-  });
-
-  return { total, payed, unpaid, hours, monthRev, clients, months };
+  return {total,payed,unpaid,hours,monthRev,clients,months};
 }
 
 // ─── Render ───────────────────────────────────────────────────────────────────
 function render() {
-  const stats = computeStats();
-  const ym    = currentYM();
+  const stats=computeStats(), ym=currentYM();
 
-  // Stats bar
-  document.getElementById('s-total' ).textContent = fmt(stats.total);
-  document.getElementById('s-payed' ).textContent = fmt(stats.payed);
-  document.getElementById('s-unpaid').textContent = fmt(stats.unpaid);
-  document.getElementById('s-hours' ).textContent = fmtH(stats.hours);
-  document.getElementById('s-count' ).textContent = sessions.length;
+  document.getElementById('s-total' ).textContent=fmt(stats.total);
+  document.getElementById('s-payed' ).textContent=fmt(stats.payed);
+  document.getElementById('s-unpaid').textContent=fmt(stats.unpaid);
+  document.getElementById('s-hours' ).textContent=fmtH(stats.hours);
+  document.getElementById('s-count' ).textContent=sessions.length;
 
-  // Goal
-  const pct = Math.min((stats.monthRev / GOAL) * 100, 100);
-  document.getElementById('goal-month-label').textContent = monthLabel(ym);
-  document.getElementById('goal-current').textContent     = fmt(stats.monthRev);
-  document.getElementById('goal-bar').style.width         = pct + '%';
-  document.getElementById('goal-bar').style.background    = pct >= 100 ? 'var(--green)' : 'var(--accent)';
-  document.getElementById('goal-pct').textContent         = pct.toFixed(0) + '%';
-  const rem = Math.max(GOAL - stats.monthRev, 0);
-  document.getElementById('goal-rem').textContent = rem > 0 ? fmt(rem) + ' rimanenti' : '🎉 Obiettivo raggiunto!';
+  const pct=Math.min((stats.monthRev/GOAL)*100,100);
+  document.getElementById('goal-month-label').textContent=monthLabel(ym);
+  document.getElementById('goal-current').textContent=fmt(stats.monthRev);
+  document.getElementById('goal-bar').style.width=pct+'%';
+  document.getElementById('goal-bar').style.background=pct>=100?'var(--green)':'var(--accent)';
+  document.getElementById('goal-pct').textContent=pct.toFixed(0)+'%';
+  const rem=Math.max(GOAL-stats.monthRev,0);
+  document.getElementById('goal-rem').textContent=rem>0?fmt(rem)+' rimanenti':'🎉 Obiettivo raggiunto!';
 
-  // Clients
-  const sortedClients = Object.entries(stats.clients).sort((a,b) => b[1].revenue - a[1].revenue);
-  let ci = 0;
-  document.getElementById('clients-list').innerHTML = sortedClients.map(([name, d]) => {
-    const pct2 = stats.total ? (d.revenue / stats.total * 100).toFixed(0) : 0;
-    const col  = COLORS[ci++ % COLORS.length];
-    return `
-      <div class="client-row">
-        <div class="client-meta">
-          <span class="client-name">${name}</span>
-          <span class="client-stats">${fmt(d.revenue)} &middot; ${fmtH(d.hours)} &middot; ${pct2}%</span>
-        </div>
-        <div class="prog-wrap">
-          <div class="prog-fill" style="width:${pct2}%;background:${col}"></div>
-        </div>
-      </div>
-    `;
-  }).join('');
+  // Clienti
+  let ci=0;
+  document.getElementById('clients-list').innerHTML=
+    Object.entries(stats.clients).sort((a,b)=>b[1].revenue-a[1].revenue).map(([name,d])=>{
+      const p=stats.total?(d.revenue/stats.total*100).toFixed(0):0, col=COLORS[ci++%COLORS.length];
+      return `<div class="client-row"><div class="client-meta"><span class="client-name">${name}</span><span class="client-stats">${fmt(d.revenue)} · ${fmtH(d.hours)} · ${p}%</span></div><div class="prog-wrap"><div class="prog-fill" style="width:${p}%;background:${col}"></div></div></div>`;
+    }).join('');
 
-  // Unpaid
-  const unpaid = sessions.filter(s => s.status === 'not payed').sort((a,b) => b.date.localeCompare(a.date));
-  document.getElementById('unpaid-body').innerHTML = unpaid.length ? unpaid.map(s => `
-    <tr>
-      <td>${fmtDate(s.date)}</td>
-      <td><strong>${s.client}</strong></td>
-      <td style="color:var(--muted)">${s.minutes || '—'}</td>
-      <td style="font-weight:700;color:var(--red)">${fmt(s.total)}</td>
-      <td><button class="btn-pay" onclick="markPaid(${s.id})">✓ Pagato</button></td>
-    </tr>
-  `).join('') : `<tr><td colspan="5" class="empty">Nessuna sessione in sospeso 🎉</td></tr>`;
+  // Da incassare
+  const unpaid=sessions.filter(s=>s.status==='not payed').sort((a,b)=>b.date.localeCompare(a.date));
+  document.getElementById('unpaid-body').innerHTML=unpaid.length
+    ? unpaid.map(s=>`<tr><td>${fmtDate(s.date)}</td><td><strong>${s.client}</strong></td><td style="color:var(--muted)">${s.minutes||'—'}</td><td style="font-weight:700;color:var(--red)">${fmt(s.total)}</td><td><button class="btn-pay" onclick="markPaid(${s.id})">✓ Pagato</button></td></tr>`).join('')
+    : `<tr><td colspan="5" class="empty">Nessuna sessione in sospeso 🎉</td></tr>`;
 
-  // Monthly
-  const sortedMonths = Object.entries(stats.months).sort((a,b) => b[0].localeCompare(a[0]));
-  document.getElementById('monthly-body').innerHTML = sortedMonths.map(([mo, d]) => `
-    <tr>
-      <td><span class="month-badge">${monthLabel(mo)}</span></td>
-      <td>${d.count}</td>
-      <td>${fmtH(d.hours)}</td>
-      <td style="font-weight:600">${fmt(d.revenue)}</td>
-      <td style="color:var(--green)">${fmt(d.payed)}</td>
-    </tr>
-  `).join('');
+  // Mensile
+  document.getElementById('monthly-body').innerHTML=
+    Object.entries(stats.months).sort((a,b)=>b[0].localeCompare(a[0])).map(([mo,d])=>
+      `<tr><td><span class="month-badge">${monthLabel(mo)}</span></td><td>${d.count}</td><td>${fmtH(d.hours)}</td><td style="font-weight:600">${fmt(d.revenue)}</td><td style="color:var(--green)">${fmt(d.payed)}</td></tr>`
+    ).join('');
 
-  // Sessions table + filters
-  const clientSel = document.getElementById('f-client');
-  const prev = clientSel.value;
-  const clients2 = [...new Set(sessions.map(s => s.client))].sort();
-  clientSel.innerHTML = '<option value="">Tutti</option>' + clients2.map(c =>
-    `<option value="${c}" ${c===prev?'selected':''}>${c}</option>`
-  ).join('');
+  // Filter client
+  const sel=document.getElementById('f-client'), prev=sel.value;
+  const cls=[...new Set(sessions.map(s=>s.client))].sort();
+  sel.innerHTML='<option value="">Tutti</option>'+cls.map(c=>`<option value="${c}"${c===prev?' selected':''}>${c}</option>`).join('');
+  document.getElementById('dl-clients').innerHTML=cls.map(c=>`<option value="${c}">`).join('');
 
-  document.getElementById('dl-clients').innerHTML = clients2.map(c => `<option value="${c}">`).join('');
-
-  const cf = clientSel.value;
-  const sf = document.getElementById('f-status').value;
-  const filtered = [...sessions]
-    .filter(s => (!cf || s.client===cf) && (!sf || s.status===sf))
-    .sort((a,b) => b.date.localeCompare(a.date));
-
-  // Charts
-  renderCharts(stats);
-
-  document.getElementById('sessions-body').innerHTML = filtered.map(s => `
-    <tr>
-      <td>${fmtDate(s.date)}</td>
-      <td><strong>${s.client}</strong></td>
-      <td style="color:var(--muted)">${s.minutes || '—'}</td>
-      <td style="color:var(--muted)">${s.rate > 0 ? '€'+s.rate : '—'}</td>
+  // Sessioni
+  const cf=sel.value, sf=document.getElementById('f-status').value;
+  document.getElementById('sessions-body').innerHTML=
+    [...sessions].filter(s=>(!cf||s.client===cf)&&(!sf||s.status===sf))
+    .sort((a,b)=>b.date.localeCompare(a.date))
+    .map(s=>`<tr>
+      <td>${fmtDate(s.date)}</td><td><strong>${s.client}</strong></td>
+      <td style="color:var(--muted)">${s.minutes||'—'}</td>
+      <td style="color:var(--muted)">${s.rate>0?'€'+s.rate:'—'}</td>
       <td style="font-weight:600">${fmt(s.total)}</td>
       <td><span class="badge ${s.status==='payed'?'badge-paid':'badge-unpaid'}">${s.status==='payed'?'Pagato':'Non pagato'}</span></td>
       <td style="display:flex;gap:4px;align-items:center">
         ${s.status==='not payed'?`<button class="btn-pay" onclick="markPaid(${s.id})">✓</button>`:''}
         <button class="btn-edit" onclick="openEditModal(${s.id})" title="Modifica">✎</button>
-        <button class="btn-del" onclick="deleteSession(${s.id})" title="Elimina">✕</button>
-      </td>
-    </tr>
-  `).join('');
+        <button class="btn-del"  onclick="deleteSession(${s.id})" title="Elimina">✕</button>
+      </td></tr>`).join('');
+
+  renderCharts(stats);
 }
 
 // ─── Charts ───────────────────────────────────────────────────────────────────
-let chartMonthly = null;
-let chartClients = null;
-
+let chartMonthly=null, chartClients=null;
 function renderCharts(stats) {
-  // ── Monthly stacked bar ───────────────────────────────────────────────────
-  const sortedMonths = Object.entries(stats.months).sort((a,b) => a[0].localeCompare(b[0]));
-  const monthLabels  = sortedMonths.map(([mo]) => monthLabel(mo));
-  const payedData    = sortedMonths.map(([, d]) => +d.payed.toFixed(2));
-  const unpaidData   = sortedMonths.map(([, d]) => +(d.revenue - d.payed).toFixed(2));
-
-  const ctxM = document.getElementById('chart-monthly').getContext('2d');
+  const sm=Object.entries(stats.months).sort((a,b)=>a[0].localeCompare(b[0]));
+  const ctxM=document.getElementById('chart-monthly').getContext('2d');
   if (chartMonthly) chartMonthly.destroy();
-  chartMonthly = new Chart(ctxM, {
-    type: 'bar',
-    data: {
-      labels: monthLabels,
-      datasets: [
-        {
-          label: 'Incassato',
-          data: payedData,
-          backgroundColor: 'rgba(40,205,65,0.85)',
-          borderRadius: 5,
-          borderSkipped: false,
-        },
-        {
-          label: 'Da incassare',
-          data: unpaidData,
-          backgroundColor: 'rgba(255,59,48,0.75)',
-          borderRadius: 5,
-          borderSkipped: false,
-        },
-      ],
-    },
-    options: {
-      responsive: true,
-      plugins: {
-        legend: { position: 'bottom', labels: { font: { size: 12 }, boxWidth: 12, padding: 16 } },
-        tooltip: {
-          callbacks: {
-            label: ctx => ` ${ctx.dataset.label}: €${ctx.parsed.y.toFixed(2).replace('.',',')}`,
-          },
-        },
-      },
-      scales: {
-        x: { stacked: true, grid: { display: false }, ticks: { font: { size: 12 } } },
-        y: {
-          stacked: true,
-          grid: { color: '#f0f0f5' },
-          ticks: {
-            font: { size: 11 },
-            callback: v => '€' + v,
-          },
-        },
-      },
-    },
+  chartMonthly=new Chart(ctxM,{type:'bar',data:{
+    labels:sm.map(([mo])=>monthLabel(mo)),
+    datasets:[
+      {label:'Incassato',  data:sm.map(([,d])=>+d.payed.toFixed(2)),              backgroundColor:'rgba(40,205,65,.85)',  borderRadius:5, borderSkipped:false},
+      {label:'Da incassare',data:sm.map(([,d])=>+(d.revenue-d.payed).toFixed(2)), backgroundColor:'rgba(255,59,48,.75)',  borderRadius:5, borderSkipped:false},
+    ]},
+    options:{responsive:true,plugins:{legend:{position:'bottom',labels:{font:{size:12},boxWidth:12,padding:16}},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: €${c.parsed.y.toFixed(2).replace('.',',')}`}}},
+    scales:{x:{stacked:true,grid:{display:false},ticks:{font:{size:12}}},y:{stacked:true,grid:{color:'#f0f0f5'},ticks:{font:{size:11},callback:v=>'€'+v}}}}
   });
 
-  // ── Client donut ─────────────────────────────────────────────────────────
-  const clientEntries = Object.entries(stats.clients).sort((a,b) => b[1].revenue - a[1].revenue);
-  const clientLabels  = clientEntries.map(([name]) => name);
-  const clientData    = clientEntries.map(([, d]) => +d.revenue.toFixed(2));
-  const donutColors   = COLORS.slice(0, clientLabels.length);
-
-  const ctxC = document.getElementById('chart-clients').getContext('2d');
+  const ce=Object.entries(stats.clients).sort((a,b)=>b[1].revenue-a[1].revenue);
+  const ctxC=document.getElementById('chart-clients').getContext('2d');
   if (chartClients) chartClients.destroy();
-  chartClients = new Chart(ctxC, {
-    type: 'doughnut',
-    data: {
-      labels: clientLabels,
-      datasets: [{
-        data: clientData,
-        backgroundColor: donutColors,
-        borderWidth: 2,
-        borderColor: '#fff',
-        hoverOffset: 6,
-      }],
-    },
-    options: {
-      responsive: true,
-      cutout: '62%',
-      plugins: {
-        legend: { position: 'bottom', labels: { font: { size: 12 }, boxWidth: 12, padding: 16 } },
-        tooltip: {
-          callbacks: {
-            label: ctx => {
-              const total = ctx.dataset.data.reduce((a,b) => a+b, 0);
-              const pct   = total ? (ctx.parsed / total * 100).toFixed(0) : 0;
-              return ` ${ctx.label}: €${ctx.parsed.toFixed(2).replace('.',',')} (${pct}%)`;
-            },
-          },
-        },
-      },
-    },
+  chartClients=new Chart(ctxC,{type:'doughnut',data:{
+    labels:ce.map(([n])=>n),
+    datasets:[{data:ce.map(([,d])=>+d.revenue.toFixed(2)),backgroundColor:COLORS.slice(0,ce.length),borderWidth:2,borderColor:'#fff',hoverOffset:6}]},
+    options:{responsive:true,cutout:'62%',plugins:{legend:{position:'bottom',labels:{font:{size:12},boxWidth:12,padding:16}},tooltip:{callbacks:{label:c=>{const t=c.dataset.data.reduce((a,b)=>a+b,0),p=t?(c.parsed/t*100).toFixed(0):0; return ` ${c.label}: €${c.parsed.toFixed(2).replace('.',',')} (${p}%)`;}}}}}
   });
 }
 
 // ─── Actions ──────────────────────────────────────────────────────────────────
 function markPaid(id) {
-  const s = sessions.find(x => x.id===id);
-  if (s) { s.status = 'payed'; render(); toast('✓ Sessione marcata come pagata'); }
+  const s=sessions.find(x=>x.id===id);
+  if (s) { s.status='payed'; saveSessions(); render(); toast('✓ Sessione marcata come pagata'); }
 }
 
 function deleteSession(id) {
   if (!confirm('Eliminare questa sessione?')) return;
-  sessions = sessions.filter(x => x.id!==id);
-  render();
-  toast('Sessione eliminata');
+  sessions=sessions.filter(x=>x.id!==id);
+  saveSessions(); render(); toast('Sessione eliminata');
 }
 
 // ─── Modal ────────────────────────────────────────────────────────────────────
 function openModal() {
-  editingId = null;
-  document.getElementById('modal-title').textContent    = 'Nuova Sessione';
-  document.getElementById('modal-save-btn').textContent = 'Salva';
-  const today = new Date().toISOString().slice(0,10);
-  document.getElementById('m-date').value    = today;
-  document.getElementById('m-type').value    = 'Tutoring';
-  document.getElementById('m-client').value  = '';
-  document.getElementById('m-minutes').value = '';
-  document.getElementById('m-rate').value    = '20';
-  document.getElementById('m-status').value  = 'not payed';
-  document.getElementById('m-notes').value   = '';
+  editingId=null;
+  document.getElementById('modal-title').textContent='Nuova Sessione';
+  document.getElementById('modal-save-btn').textContent='Salva';
+  document.getElementById('m-date').value=new Date().toISOString().slice(0,10);
+  document.getElementById('m-type').value='Tutoring';
+  document.getElementById('m-client').value='';
+  document.getElementById('m-minutes').value='';
+  document.getElementById('m-rate').value='20';
+  document.getElementById('m-status').value='not payed';
+  document.getElementById('m-notes').value='';
   updateCalc();
   document.getElementById('overlay').classList.add('open');
-  setTimeout(() => document.getElementById('m-client').focus(), 100);
+  setTimeout(()=>document.getElementById('m-client').focus(),100);
 }
 
 function openEditModal(id) {
-  const s = sessions.find(x => x.id === id);
-  if (!s) return;
-  editingId = id;
-  document.getElementById('modal-title').textContent    = 'Modifica Sessione';
-  document.getElementById('modal-save-btn').textContent = 'Salva modifiche';
-  document.getElementById('m-date').value    = s.date;
-  document.getElementById('m-type').value    = s.type;
-  document.getElementById('m-client').value  = s.client;
-  document.getElementById('m-minutes').value = s.minutes || '';
-  document.getElementById('m-rate').value    = s.rate || '';
-  document.getElementById('m-status').value  = s.status;
-  document.getElementById('m-notes').value   = s.notes || '';
+  const s=sessions.find(x=>x.id===id); if (!s) return;
+  editingId=id;
+  document.getElementById('modal-title').textContent='Modifica Sessione';
+  document.getElementById('modal-save-btn').textContent='Salva modifiche';
+  document.getElementById('m-date').value=s.date;
+  document.getElementById('m-type').value=s.type;
+  document.getElementById('m-client').value=s.client;
+  document.getElementById('m-minutes').value=s.minutes||'';
+  document.getElementById('m-rate').value=s.rate||'';
+  document.getElementById('m-status').value=s.status;
+  document.getElementById('m-notes').value=s.notes||'';
   updateCalc();
   document.getElementById('overlay').classList.add('open');
-  setTimeout(() => document.getElementById('m-date').focus(), 100);
 }
 
-function closeModal() {
-  document.getElementById('overlay').classList.remove('open');
-  editingId = null;
-}
-
-function handleOverlayClick(e) {
-  if (e.target === document.getElementById('overlay')) closeModal();
-}
+function closeModal() { document.getElementById('overlay').classList.remove('open'); editingId=null; }
+function handleOverlayClick(e) { if (e.target===document.getElementById('overlay')) closeModal(); }
 
 function updateCalc() {
-  const min   = parseFloat(document.getElementById('m-minutes').value) || 0;
-  const rate  = parseFloat(document.getElementById('m-rate').value)    || 0;
-  const hours = min / 60;
-  const total = hours * rate;
-  document.getElementById('calc-total').textContent = fmt(total);
-  document.getElementById('calc-hours').textContent = fmtH(hours);
+  const min=parseFloat(document.getElementById('m-minutes').value)||0;
+  const rate=parseFloat(document.getElementById('m-rate').value)||0;
+  document.getElementById('calc-total').textContent=fmt(min/60*rate);
+  document.getElementById('calc-hours').textContent=fmtH(min/60);
 }
 
 function saveSession() {
-  const date    = document.getElementById('m-date').value;
-  const type    = document.getElementById('m-type').value;
-  const client  = document.getElementById('m-client').value.trim();
-  const minutes = parseFloat(document.getElementById('m-minutes').value) || 0;
-  const rate    = parseFloat(document.getElementById('m-rate').value)    || 0;
-  const status  = document.getElementById('m-status').value;
-  const notes   = document.getElementById('m-notes').value.trim();
-
-  if (!date || !client) {
-    alert('Inserisci almeno data e nome cliente.');
-    return;
-  }
-
-  const total = (minutes / 60) * rate;
-
-  if (editingId !== null) {
-    // Modifica sessione esistente
-    const idx = sessions.findIndex(x => x.id === editingId);
-    if (idx !== -1) {
-      sessions[idx] = { ...sessions[idx], date, type, client, minutes, rate, total, status, notes };
-    }
-    closeModal();
-    render();
-    toast('✓ Sessione aggiornata!');
+  const date=document.getElementById('m-date').value;
+  const type=document.getElementById('m-type').value;
+  const client=document.getElementById('m-client').value.trim();
+  const minutes=parseFloat(document.getElementById('m-minutes').value)||0;
+  const rate=parseFloat(document.getElementById('m-rate').value)||0;
+  const status=document.getElementById('m-status').value;
+  const notes=document.getElementById('m-notes').value.trim();
+  if (!date||!client) { alert('Inserisci almeno data e cliente.'); return; }
+  const total=(minutes/60)*rate;
+  if (editingId!==null) {
+    const idx=sessions.findIndex(x=>x.id===editingId);
+    if (idx!==-1) sessions[idx]={...sessions[idx],date,type,client,minutes,rate,total,status,notes};
+    closeModal(); saveSessions(); render(); toast('✓ Sessione aggiornata!');
   } else {
-    // Nuova sessione
-    sessions.push({ id: nextId++, date, minutes, type, client, rate, total, status, notes });
-    sessions.sort((a,b) => a.date.localeCompare(b.date));
-    closeModal();
-    render();
-    toast('✓ Sessione aggiunta!');
+    sessions.push({id:nextId++,date,minutes,type,client,rate,total,status,notes});
+    sessions.sort((a,b)=>a.date.localeCompare(b.date));
+    closeModal(); saveSessions(); render(); toast('✓ Sessione aggiunta!');
   }
 }
 
 // ─── Toast ────────────────────────────────────────────────────────────────────
 function toast(msg) {
-  const el = document.getElementById('toast');
-  el.textContent = msg;
-  el.style.display = 'block';
-  clearTimeout(el._t);
-  el._t = setTimeout(() => el.style.display = 'none', 2600);
+  const el=document.getElementById('toast');
+  el.textContent=msg; el.style.display='block';
+  clearTimeout(el._t); el._t=setTimeout(()=>el.style.display='none',2600);
 }
 
-// ─── Keyboard shortcuts ───────────────────────────────────────────────────────
-document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') closeModal();
-  if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') {
-    if (document.getElementById('overlay').classList.contains('open')) saveSession();
-  }
+// ─── Keyboard ─────────────────────────────────────────────────────────────────
+document.addEventListener('keydown',e=>{
+  if (e.key==='Escape') closeModal();
+  if ((e.metaKey||e.ctrlKey)&&e.key==='Enter' && document.getElementById('overlay').classList.contains('open')) saveSession();
 });
 
 // ─── Init ─────────────────────────────────────────────────────────────────────
+loadSessions();
 render();
 </script>
 </body>
